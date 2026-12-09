@@ -56,17 +56,15 @@ Full results: [`tilescore/docs/RESULTS.md`](tilescore/docs/RESULTS.md).
 │   ├── Task2_D_DINOv2.ipynb           # DINOv2 frozen probe, fine-tuning and few-shot experiments
 │   ├── finetune_dinov2.py, run_experiments.py, dinov2_classifier.py, ...
 │   └── results/, reports/, figures/
-├── tilescore/                         # integrated system
-│   ├── app.py                         # Streamlit demo: photo → tiles → hand → score
-│   ├── core/                          # pipeline, hand analysis, shared modules
-│   ├── scripts/                       # end-to-end and external evaluation, figures, few-shot onboarding
-│   ├── docs/                          # results, model operations, business case, onboarding
-│   ├── results/, figures/, samples/
-│   ├── models/                        # weights are NOT in git; see "Model weights" below
-│   ├── pyproject.toml, uv.lock
-│   └── SETUP.md                       # step-by-step setup for Windows, macOS and Linux
-└── presentation/
-    └── TileScore_-_Advanced_Computer_Vision.pptx
+└── tilescore/                         # integrated system
+    ├── app.py                         # Streamlit demo: photo → tiles → hand → score
+    ├── core/                          # pipeline, hand analysis, shared modules
+    ├── scripts/                       # end-to-end and external evaluation, figures, few-shot onboarding
+    ├── docs/                          # results, model operations, business case, onboarding
+    ├── results/, figures/, samples/
+    ├── models/                        # weights are NOT in git; see "Quick start" below
+    ├── pyproject.toml, uv.lock
+    └── SETUP.md                       # step-by-step setup for Windows, macOS and Linux
 ```
 
 ## Quick start: run the demo

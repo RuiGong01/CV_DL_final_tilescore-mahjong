@@ -18,3 +18,7 @@ cache/
 .DS_Store
 .claude/
 .env
+
+# Slides are shared separately, not in this repository
+*.pptx
+*.key
