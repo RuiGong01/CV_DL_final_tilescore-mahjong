@@ -1,0 +1,18 @@
+{
+  "model": "rfdetr_small",
+  "family": "RF-DETR",
+  "mAP50_95": 72.0867,
+  "mAP50": 96.6843,
+  "mAP75": 84.9692,
+  "AP_small_original": 0.0,
+  "AP_medium_original": null,
+  "AP_large_original": 72.1989,
+  "AP_small_640": 5.1781,
+  "AP_medium_640": 69.7425,
+  "AP_large_640": 79.8583,
+  "AR100": 79.5006,
+  "num_predictions": 64156,
+  "training_seconds": 7207.04,
+  "inference_ms_per_image": 105.065,
+  "test_images_per_second": 9.518
+}

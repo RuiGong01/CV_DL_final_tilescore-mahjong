@@ -1,0 +1,25 @@
+{
+  "seed": 0,
+  "epochs": 12,
+  "val_top1": 0.9631288766368022,
+  "val_macro_f1": 0.9627918588756499,
+  "train_seconds": 1481.032164812088,
+  "hparams": {
+    "FULL_EPOCHS": 12,
+    "FULL_BS": 64,
+    "FS_STEPS": 400,
+    "FS_BS": 32,
+    "LR_BACKBONE": 0.0001,
+    "LR_HEAD": 0.001,
+    "WEIGHT_DECAY": 0.05,
+    "LABEL_SMOOTHING": 0.1,
+    "PAD_RATIO": 0.1,
+    "IMG_SIZE": 224
+  },
+  "n_train": 10440,
+  "test_top1": 0.9698937426210154,
+  "test_macro_f1": 0.970222674664141,
+  "n_test": 1694,
+  "val_top1_final": 0.9631288766368022,
+  "val_macro_f1_final": 0.9627918588756499
+}

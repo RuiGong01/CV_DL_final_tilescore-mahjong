@@ -1,0 +1,35 @@
+class_name,test,train,valid
+Bamboo 1,41,271,74
+Bamboo 2,41,232,65
+Bamboo 3,42,309,70
+Bamboo 4,49,289,82
+Bamboo 5,42,274,82
+Bamboo 6,41,270,75
+Bamboo 7,53,298,79
+Bamboo 8,53,302,68
+Bamboo 9,49,277,73
+Character 1,52,323,79
+Character 2,42,306,80
+Character 3,32,302,77
+Character 4,46,307,90
+Character 5,49,287,95
+Character 6,44,325,76
+Character 7,43,302,78
+Character 8,55,319,83
+Character 9,41,271,76
+Circle 1,45,310,96
+Circle 2,61,284,99
+Circle 3,55,315,78
+Circle 4,61,301,84
+Circle 5,43,318,79
+Circle 6,53,277,87
+Circle 7,57,343,88
+Circle 8,54,298,84
+Circle 9,50,323,94
+East,60,319,99
+Green,58,367,99
+North,52,374,125
+Red,49,301,90
+South,56,311,104
+West,60,325,91
+White,66,410,103

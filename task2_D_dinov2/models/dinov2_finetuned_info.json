@@ -1,0 +1,274 @@
+{
+  "encoder": "dinov2_vits14",
+  "encoder_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+  "weights_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+  "common_version": "1.0.0",
+  "tenhou_codes": [
+    "1m",
+    "2m",
+    "3m",
+    "4m",
+    "5m",
+    "6m",
+    "7m",
+    "8m",
+    "9m",
+    "1p",
+    "2p",
+    "3p",
+    "4p",
+    "5p",
+    "6p",
+    "7p",
+    "8p",
+    "9p",
+    "1s",
+    "2s",
+    "3s",
+    "4s",
+    "5s",
+    "6s",
+    "7s",
+    "8s",
+    "9s",
+    "1z",
+    "2z",
+    "3z",
+    "4z",
+    "5z",
+    "6z",
+    "7z"
+  ],
+  "img_size": 224,
+  "pad_ratio": 0.1,
+  "recipe": {
+    "full_epochs": 5,
+    "full_batch_size": 64,
+    "few_steps": 140,
+    "few_batch_size": 24,
+    "backbone_lr": 5e-05,
+    "head_lr": 0.001,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1
+  },
+  "eval_batch_size": 32,
+  "crop_archive_id": "2b1472a59754c8f9d05a039ac8d875048424810764b17ed4e8ca876f795b550f",
+  "device": "mps",
+  "workers": 2,
+  "hardware": "macOS-26.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.13",
+  "packages": {
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "numpy": "2.4.3",
+    "pandas": "3.0.2",
+    "pillow": "12.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "tqdm": "4.67.3",
+    "matplotlib": "3.10.9",
+    "threadpoolctl": "3.6.0"
+  },
+  "preprocessing_sha256": "4ba564e31d9bab411936be1a97af34714c2cdbe5cd45cda9d4fb639b5a87a85c",
+  "kshot_splits_sha256": "cd02dd1f6445438215a294809bcacb58a8a7ea471d418244f2dd7d081f6e12f8",
+  "precision": "FP32",
+  "runs": {
+    "all_0": {
+      "train_seconds": 903.185830041999,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 815,
+      "warmup_steps": 81,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.5008110561253833
+        },
+        {
+          "epoch": 2,
+          "loss": 0.8329638147646664
+        },
+        {
+          "epoch": 3,
+          "loss": 0.7932897462435295
+        },
+        {
+          "epoch": 4,
+          "loss": 0.7689480459763228
+        },
+        {
+          "epoch": 5,
+          "loss": 0.7566054174505128
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.3480128347873688,
+        0.34209781885147095
+      ],
+      "top1": 0.973435655253837,
+      "macro_f1": 0.9736040125979701
+    },
+    "1_0": {
+      "train_seconds": 61.32512254093308,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.0957027980259486
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.21827927231788635,
+        0.2239217907190323
+      ],
+      "top1": 0.29161747343565525,
+      "macro_f1": 0.2798850756877377
+    },
+    "1_1": {
+      "train_seconds": 59.571519874967635,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.083572496686663
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.2122676521539688,
+        0.22616420686244965
+      ],
+      "top1": 0.3358913813459268,
+      "macro_f1": 0.31639223058808985
+    },
+    "1_2": {
+      "train_seconds": 59.51708775002044,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.0951190403529576
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.19991524517536163,
+        0.24005770683288574
+      ],
+      "top1": 0.33943329397874855,
+      "macro_f1": 0.31956935988402313
+    },
+    "5_0": {
+      "train_seconds": 59.61674149997998,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.8359425136021206
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.22270743548870087,
+        0.26707473397254944
+      ],
+      "top1": 0.71900826446281,
+      "macro_f1": 0.7039126282897558
+    },
+    "5_1": {
+      "train_seconds": 59.506987959030084,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.742243412562779
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.2246735543012619,
+        0.260653018951416
+      ],
+      "top1": 0.769185360094451,
+      "macro_f1": 0.7580731851384505
+    },
+    "5_2": {
+      "train_seconds": 59.449811375001445,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.6226596287318638
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.2588958442211151,
+        0.25797903537750244
+      ],
+      "top1": 0.8317591499409681,
+      "macro_f1": 0.8258228588508361
+    },
+    "10_0": {
+      "train_seconds": 59.4959174169926,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.8724655151367187
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.27630773186683655,
+        0.24825306236743927
+      ],
+      "top1": 0.8388429752066116,
+      "macro_f1": 0.8291534934726879
+    },
+    "10_1": {
+      "train_seconds": 59.51351191604044,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.9025955200195312
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.2242661565542221,
+        0.2500292956829071
+      ],
+      "top1": 0.8500590318772137,
+      "macro_f1": 0.8432316837691862
+    },
+    "10_2": {
+      "train_seconds": 59.588614917011,
+      "trainable_parameters": 22069666,
+      "optimizer_steps": 140,
+      "warmup_steps": 7,
+      "train_loss": [
+        {
+          "epoch": 1,
+          "loss": 1.8541839599609375
+        }
+      ],
+      "backbone_weight_delta_l2_block_0_and_11": [
+        0.23942363262176514,
+        0.25974225997924805
+      ],
+      "top1": 0.9096812278630461,
+      "macro_f1": 0.9053546837760115
+    }
+  }
+}

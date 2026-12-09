@@ -1,0 +1,9 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "conf": 0.25,
+  "iou_match": 0.5,
+  "n_images": 214,
+  "n_gt": 1695,
+  "bootstrap_resamples": 2000
+}

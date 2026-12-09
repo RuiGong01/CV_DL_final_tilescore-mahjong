@@ -1,0 +1,18 @@
+{
+  "model": "yolo26n",
+  "family": "YOLO26",
+  "mAP50_95": 69.804,
+  "mAP50": 94.9349,
+  "mAP75": 82.2079,
+  "AP_small_original": 0.0,
+  "AP_medium_original": null,
+  "AP_large_original": 69.9066,
+  "AP_small_640": 14.3967,
+  "AP_medium_640": 67.2146,
+  "AP_large_640": 79.9126,
+  "AR100": 77.5418,
+  "num_predictions": 7790,
+  "training_seconds": 3963.35,
+  "inference_ms_per_image": 66.868,
+  "test_images_per_second": 14.955
+}

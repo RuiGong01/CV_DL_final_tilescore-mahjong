@@ -1,0 +1,20 @@
+# Python / notebooks
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Model weights (published as GitHub release assets, not in git)
+*.pt
+*.pth
+*.onnx
+
+# Datasets and archives (re-download, see tilescore/SETUP.md)
+*.zip
+tilescore/data/*/
+cache/
+
+# OS / editor
+.DS_Store
+.claude/
+.env

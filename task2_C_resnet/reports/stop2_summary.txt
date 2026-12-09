@@ -1,0 +1,14 @@
+==== STOP 2 SUMMARY ====
+train: 10440 crops (from 10440 boxes, 0 skipped)
+valid: 2902 crops (from 2902 boxes, 0 skipped)
+test : 1694 crops (from 1695 boxes, 1 skipped)
+Reasons for skipping: {'degenerate': 1}
+How the source images were loaded: {'raw': 15036}
+Local jpg files 15036 / metadata rows 15036
+Spot check of 300 crops: size matches the record for 300/300
+Median crop size (w, h): train (428, 448), valid (443, 462), test (437, 444)
+Crop short-side percentiles [1%, 5%, 50%]: [211.0, 273.0, 404.0]; crops with short side < 32 px: 3
+Consistency: mc.crop_tile on the original vs the saved crop (20 crops), max mean pixel difference 1.13 (< 3 means only JPEG compression error)
+Few-shot splits: seeds=[0, 1, 2], k=[1, 5, 10] (nested within each seed), all checks passed; seed0 vs seed1 10-shot overlap: 12/340 crops
+The seed0 10-shot crops come from 248 different source images
+Uploaded to Drive: crops.zip (15036 crops, 895 MB), crops_metadata.csv, kshot_splits.csv, class_map.json, mahjong_common.py, README_for_D_and_E.md

@@ -1,0 +1,11 @@
+field,type,meaning
+images.id,int,Image identifier within each split
+images.file_name,str,JPG filename
+images.width / height,int,Original image dimensions
+annotations.id,int,Unique annotation identifier
+annotations.image_id,int,Foreign key to images.id
+annotations.category_id,int,"34 tile classes, IDs 1–34"
+annotations.bbox,list[float],"COCO absolute [x, y, width, height]"
+annotations.area,float,Bounding-box area in original pixels
+annotations.segmentation,list,"Empty: box detection, not segmentation"
+annotations.iscrowd,int,All zero

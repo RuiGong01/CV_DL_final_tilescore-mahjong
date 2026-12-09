@@ -1,0 +1,23 @@
+==== STOP 3 SUMMARY ====
+Hyperparameters: {'FULL_EPOCHS': 12, 'FULL_BS': 64, 'FS_STEPS': 400, 'FS_BS': 32, 'LR_BACKBONE': 0.0001, 'LR_HEAD': 0.001, 'WEIGHT_DECAY': 0.05, 'LABEL_SMOOTHING': 0.1, 'PAD_RATIO': 0.1, 'IMG_SIZE': 224}
+Training time: 24.7 min
+Validation (2902 crops): top-1 0.9631 | macro-F1 0.9628
+Test (1694 crops): top-1 0.9699 | macro-F1 0.9702 | wrong: 51
+Validation top-1 per epoch: [0.9576, 0.9618, 0.9645, 0.9649, 0.9645, 0.9624, 0.9635, 0.9638, 0.9635, 0.9635, 0.9635, 0.9631]
+
+The 8 classes with the lowest F1:
+code        name  precision  recall     f1  n
+  5m Character 5     0.9348  0.8776 0.9053 49
+  8s    Bamboo 8     0.9592  0.8868 0.9216 53
+  3z   West Wind     0.9818  0.9000 0.9391 60
+  7m Character 7     0.9318  0.9535 0.9425 43
+  8m Character 8     0.9455  0.9455 0.9455 55
+  7p    Circle 7     0.9322  0.9649 0.9483 57
+  7s    Bamboo 7     0.9615  0.9434 0.9524 53
+  6p    Circle 6     0.9444  0.9623 0.9533 53
+
+Most frequent confusions (true -> predicted: count): 8m->5m: 2, 7s->7p: 2, 4p->6p: 2, 3z->9p: 2, 2z->4z: 2, 9s->9p: 1, 9s->8m: 1, 8s->8p: 1, 8s->7s: 1, 8s->7m: 1, 8s->5z: 1, 8s->5p: 1, 8s->4p: 1, 8m->3m: 1, 7z->8p: 1
+
+Hand-off check: mc.load_classifier + mc.classify_crops agree with 3.3 on 100.0000% of test crops; max probability difference 0.0008
+Inference speed (cuda, incl. preprocessing): one hand of 14 tiles 68 ms; 64 tiles 332 ms (about 193 tiles/s)
+Whole-image demo (test image 001858_jpg.rf.c5cd42c122bc4a80, 54 tiles): true 122234466789m22335678899p2234455566788999s111222334456677z | predicted 122234466789m223356788999p223445556788999s111222334456677z

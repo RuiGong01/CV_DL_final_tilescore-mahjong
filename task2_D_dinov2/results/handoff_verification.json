@@ -1,0 +1,12 @@
+{
+  "device": "mps",
+  "n_test": 1694,
+  "matching_classifications": 1694,
+  "max_confidence_difference": 1.1102230246251565e-16,
+  "inference_batch_size": 32,
+  "benchmark_n_crops": 14,
+  "benchmark_repetitions": 10,
+  "benchmark_median_ms": 101.05647897580639,
+  "top1": 0.8128689492325856,
+  "macro_f1": 0.8073991429486987
+}

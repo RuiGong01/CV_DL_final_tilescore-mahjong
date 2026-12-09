@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "split": "train",
+      "images": 1494,
+      "annotations": 10440,
+      "categories": 34,
+      "missing_files": 0,
+      "unreadable_files": 0,
+      "size_mismatches": 0,
+      "empty_label_images": 0,
+      "invalid_boxes": 0,
+      "duplicate_annotations": 0
+    },
+    {
+      "split": "valid",
+      "images": 427,
+      "annotations": 2902,
+      "categories": 34,
+      "missing_files": 0,
+      "unreadable_files": 0,
+      "size_mismatches": 0,
+      "empty_label_images": 0,
+      "invalid_boxes": 0,
+      "duplicate_annotations": 0
+    },
+    {
+      "split": "test",
+      "images": 214,
+      "annotations": 1695,
+      "categories": 34,
+      "missing_files": 0,
+      "unreadable_files": 0,
+      "size_mismatches": 0,
+      "empty_label_images": 0,
+      "invalid_boxes": 0,
+      "duplicate_annotations": 0
+    }
+  ],
+  "train_class_count_range": [
+    232,
+    410
+  ],
+  "most_common_train_class": "White",
+  "least_common_train_class": "Bamboo 2",
+  "box_count_mean": 7.043091334894614,
+  "box_count_range": [
+    1,
+    108
+  ],
+  "normalized_area_median": 0.016826629638671875,
+  "small_box_fraction_letterbox640": 0.01948526966815189,
+  "outlier_image_count": 674,
+  "outlier_box_count": 1389
+}

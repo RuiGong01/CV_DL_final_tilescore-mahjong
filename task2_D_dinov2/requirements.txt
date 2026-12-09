@@ -1,0 +1,12 @@
+# Use the runtime's matching torch and torchvision builds for CUDA or MPS.
+torch>=2.5
+torchvision>=0.20
+numpy>=1.26
+pandas>=2.2
+Pillow>=10.3
+scipy>=1.12
+scikit-learn==1.8.0
+joblib==1.5.3
+matplotlib>=3.8
+tqdm>=4.67
+threadpoolctl>=3.5

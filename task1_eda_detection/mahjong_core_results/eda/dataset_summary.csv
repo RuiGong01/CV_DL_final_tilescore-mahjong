@@ -1,0 +1,4 @@
+split,images,annotations,categories,missing_files,unreadable_files,size_mismatches,empty_label_images,invalid_boxes,duplicate_annotations
+train,1494,10440,34,0,0,0,0,0,0
+valid,427,2902,34,0,0,0,0,0,0
+test,214,1695,34,0,0,0,0,0,0

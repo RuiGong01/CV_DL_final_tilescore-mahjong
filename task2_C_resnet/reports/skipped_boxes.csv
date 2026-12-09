@@ -1,0 +1,2 @@
+crop_id,split,label,code,cat_id,image_id,ann_id,file_name,img_w,img_h,x,y,w,h,load_mode,box_x0,box_y0,box_x1,box_y1,crop_x0,crop_y0,crop_x1,crop_y1,crop_w,crop_h,rel_path,status
+test_im147_a1070,test,2,3m,12,147,1070,001862_jpg.rf.b93a2d5ca0fda8905f42de45fbed18da.jpg,3072,4096,3071.0,4095.0,1.0,1.0,raw,3071.0,4095.0,3072.0,4096.0,,,,,,,,degenerate

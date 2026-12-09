@@ -1,0 +1,9 @@
+dataset,description,n_tiles,model,kind,top1,macro_f1,tile_found_rate
+camerash,"web photos, many brands (single tiles)",541,resnet50,classifier on crop,0.7412199630314233,0.7407891760271758,1.0
+camerash,"web photos, many brands (single tiles)",541,dinov2,classifier on crop,0.8835489833641405,0.8846871517053877,1.0
+camerash,"web photos, many brands (single tiles)",541,yolo26n,detector's own label,0.018484288354898338,0.015605956600311,0.18114602587800369
+camerash,"web photos, many brands (single tiles)",541,rfdetr_small,detector's own label,0.35489833641404805,0.38578531775604696,0.7245841035120147
+mahjong_soul,digital game tiles (single tiles),217,resnet50,classifier on crop,0.6082949308755761,0.4297135316964382,1.0
+mahjong_soul,digital game tiles (single tiles),217,dinov2,classifier on crop,0.7327188940092166,0.6045146300517145,1.0
+mahjong_soul,digital game tiles (single tiles),217,yolo26n,detector's own label,0.0,0.0,0.018433179723502304
+mahjong_soul,digital game tiles (single tiles),217,rfdetr_small,detector's own label,0.22119815668202766,0.20881318998009948,0.7649769585253456
