@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent      # the tilescore/ folder
 MODELS = ROOT / "models"
 WEIGHTS = {
     "yolo26n": MODELS / "yolo26n_best.pt",              # Problem 1 detector
-    "rfdetr_small": MODELS / "rfdetr_small_best.pth",   # Task 1, Khalil
-    "resnet50": MODELS / "resnet50_full.pt",            # Task 2, Vicky
-    "dinov2": MODELS / "dinov2_finetuned_full.pt",      # Task 2, Ray
+    "rfdetr_small": MODELS / "rfdetr_small_best.pth",   # Problem 1 detector
+    "resnet50": MODELS / "resnet50_full.pt",            # Problem 2 classifier
+    "dinov2": MODELS / "dinov2_finetuned_full.pt",      # Problem 2 classifier
 }
 # Override any model with an environment variable, e.g. an onboarded classifier:
 #   TILESCORE_DINOV2=models/dinov2_clubA.pt uv run streamlit run app.py
