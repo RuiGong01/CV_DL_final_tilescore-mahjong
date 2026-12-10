@@ -10,6 +10,7 @@ All cropping, preprocessing and the class order come from the team's shared `mah
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from . import mahjong_common as mc
 
@@ -30,8 +31,8 @@ WEIGHTS = {
     "resnet50": MODELS / "resnet50_full.pt",            # Problem 2 classifier
     "dinov2": MODELS / "dinov2_finetuned_full.pt",      # Problem 2 classifier
 }
-# Override any model with an environment variable, e.g. an onboarded classifier:
-#   TILESCORE_DINOV2=models/dinov2_clubA.pt uv run streamlit run app.py
+# Override any model with an environment variable, e.g. a retrained classifier:
+#   TILESCORE_DINOV2=models/dinov2_retrained.pt uv run streamlit run app.py
 for _k in WEIGHTS:
     _env = os.environ.get(f"TILESCORE_{_k.upper()}")
     if _env:
@@ -50,6 +51,41 @@ SUIT_COLORS = {"m": (220, 53, 69), "p": (13, 110, 253), "s": (25, 135, 84), "z":
 
 def device_name() -> str:
     return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+MAX_SIDE = 4608  # larger uploads are downscaled before inference (dataset photos are at most 4608 px)
+
+
+def prepare(img: Image.Image) -> Image.Image:
+    """Step 1 (decode): turn the photo upright from its EXIF tag, convert to RGB, cap the longer side."""
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    if max(img.size) > MAX_SIDE:
+        img.thumbnail((MAX_SIDE, MAX_SIDE), Image.BICUBIC)
+    return img
+
+
+_VERSIONS: dict = {}
+
+
+def model_version(name) -> str | None:
+    """Version tag of a model's weights: '<file name>@<first 12 hex of its SHA-256>'. Changes whenever the
+    weights file changes (e.g. a TILESCORE_* override), so every prediction can be traced to exact weights."""
+    if name in (None, "none"):
+        return None
+    path = WEIGHTS[name]
+    st = path.stat()
+    key = (str(path), st.st_size, st.st_mtime_ns)
+    if key not in _VERSIONS:
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        _VERSIONS[key] = f"{path.name}@{h.hexdigest()[:12]}"
+    return _VERSIONS[key]
+
+
+def model_versions(detector, classifier) -> dict:
+    return {"detector": model_version(detector), "classifier": model_version(classifier)}
 
 
 # ---------------------------------------------------------------- detectors

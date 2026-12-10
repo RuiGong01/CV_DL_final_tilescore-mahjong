@@ -22,6 +22,12 @@ dependencies = [
     "ipykernel>=6.29",
     "huggingface-hub>=2.6.0",
     "mahjong>=2.3.0",
+    "fastapi>=0.115",
+]
+
+[project.optional-dependencies]
+chinese = [
+    "pymahjonggb>=1.4",
 ]
 
 [tool.uv]

@@ -1,6 +1,9 @@
 """Turn recognised tiles into a game decision: is this a winning hand, what is it worth, what is it waiting on?
 
-Scoring uses Japanese riichi rules via the open-source `mahjong` library (github.com/MahjongRepository/mahjong).
+Two rule sets:
+- Japanese riichi, via the open-source `mahjong` library (github.com/MahjongRepository/mahjong).
+- Chinese Official (Guobiao / MCR, 8-fan minimum), via PyMahjongGB; see `core/chinese_scoring.py`.
+
 The photo does not show how the hand was won, so the scorer assumes a closed hand and lets the user set seat
 wind, round wind, self-draw (tsumo) vs. discard (ron) and riichi. When the winning tile is unknown, every
 distinct tile in the hand is tried as the winning tile and the best-scoring reading is reported.
@@ -20,9 +23,11 @@ from mahjong.hand_calculating.hand_config import HandConfig
 from mahjong.shanten import Shanten
 from mahjong.tile import TilesConverter
 
+from . import chinese_scoring as cn
 from . import mahjong_common as mc
 
 WINDS = {"East": EAST, "South": SOUTH, "West": WEST, "North": NORTH}
+RULES = {"riichi": "Japanese riichi", "chinese": "Chinese Official"}
 COPIES = 4
 
 
@@ -39,6 +44,9 @@ class HandReport:
     points: int | None = None
     yaku: list = field(default_factory=list)
     win_tile: str | None = None
+    rules: str = "riichi"
+    fan: int | None = None                     # Chinese Official: total fan (flowers included)
+    fans: list = field(default_factory=list)   # Chinese Official: [(fan, name)]
     headline: str = ""
     detail: str = ""
 
@@ -75,9 +83,9 @@ def _score(counts, seat, rnd, tsumo, riichi):
     return best
 
 
-def analyse(codes, seat="East", rnd="East", tsumo=True, riichi=False) -> HandReport:
+def analyse(codes, seat="East", rnd="East", tsumo=True, riichi=False, rules="riichi", flowers=0) -> HandReport:
     counts = _counts(codes)
-    rep = HandReport(n_tiles=len(codes), counts=counts)
+    rep = HandReport(n_tiles=len(codes), counts=counts, rules=rules)
     rep.over_limit = [(mc.TENHOU_CODES[i], int(c)) for i, c in enumerate(counts) if c > COPIES]
     if rep.over_limit:
         rep.status = "invalid"
@@ -88,10 +96,12 @@ def analyse(codes, seat="East", rnd="East", tsumo=True, riichi=False) -> HandRep
         return rep
     if rep.n_tiles not in (13, 14):
         rep.status = "wrong_size"
-        rep.headline = f"{rep.n_tiles} tiles read"
-        rep.detail = ("Scoring needs one player's closed hand: 13 tiles (waiting) or 14 tiles (complete). "
+        rep.headline = "No hand to score"
+        rep.detail = (f"A hand has 13 or 14 tiles; this photo has {rep.n_tiles}. "
                       "Photograph just the hand to get a score.")
         return rep
+    if rules == "chinese":
+        return _analyse_chinese(rep, seat, rnd, tsumo, flowers)
     sh = Shanten().calculate_shanten([int(c) for c in counts])
     rep.shanten = sh
     if rep.n_tiles == 14 and sh == -1:
@@ -99,7 +109,7 @@ def analyse(codes, seat="East", rnd="East", tsumo=True, riichi=False) -> HandRep
         if best is None:
             rep.status = "win_no_yaku"
             rep.headline = "Complete shape, but no scoring pattern (yaku)"
-            rep.detail = "Under riichi rules a hand needs at least one yaku. Try self-draw or riichi in the sidebar."
+            rep.detail = "Under riichi rules a hand needs at least one yaku. Try self-draw or riichi in the settings."
             return rep
         rep.status = "win"
         rep.han, rep.fu, rep.points, rep.yaku, rep.win_tile = best["han"], best["fu"], best["points"], best["yaku"], best["win_tile"]
@@ -122,6 +132,78 @@ def analyse(codes, seat="East", rnd="East", tsumo=True, riichi=False) -> HandRep
         rep.headline = "One discard from ready"
         rep.detail = "Discard the right tile and the hand is waiting to win."
     else:
-        rep.headline = f"{sh} tile{'s' if sh != 1 else ''} from ready"
-        rep.detail = "Shanten number: how many tile swaps are needed before the hand is waiting to win."
+        rep.headline = "Not ready to win"
+        rep.detail = f"Not a winning hand: {sh} more useful tile{'s' if sh != 1 else ''} needed before it can win."
     return rep
+
+
+def _analyse_chinese(rep: HandReport, seat, rnd, tsumo, flowers) -> HandReport:
+    if not cn.AVAILABLE:
+        rep.status = "wrong_size"
+        rep.headline = "Chinese Official scoring is not installed"
+        rep.detail = "Run `uv sync --extra chinese` in the tilescore folder, then restart the app."
+        return rep
+    counts = rep.counts
+    how = f"{'self-draw' if tsumo else 'won on a discard'}, seat {seat}, round {rnd}"
+    flw = f", {flowers} flower tile{'s' if flowers != 1 else ''}" if flowers else ""
+    if rep.n_tiles == 14:
+        best = cn.best_win(counts, seat, rnd, tsumo, flowers)
+        if best is not None:
+            rep.fan, rep.fans, rep.win_tile = best["fan"], best["fans"], best["win_tile"]
+            rep.yaku = [f"{n} {f}" for f, n in best["fans"]]
+            if best["base_fan"] >= cn.MIN_FAN:
+                rep.status = "win"
+                rep.points = cn.payout(best["fan"], tsumo)
+                rep.headline = f"Winning hand · {rep.fan} fan"
+                rep.detail = (f"Worth {rep.points} points in total ({'3 × ' + str(rep.fan + 8) if tsumo else f'{rep.fan + 8} + 8 + 8'}). "
+                              f"Best reading with {rep.win_tile} as the winning tile ({how}{flw}).")
+            else:
+                rep.status = "win_no_yaku"
+                rep.headline = f"Complete shape, but only {best['base_fan']} fan"
+                rep.detail = (f"Chinese Official rules need at least {cn.MIN_FAN} fan, not counting flowers. "
+                              "Try self-draw, or check the winds in the settings.")
+            return rep
+    sh = cn.shanten(counts)
+    rep.shanten = sh
+    if rep.n_tiles == 13 and sh == 0:
+        legal, shape = cn.waits(counts, seat, rnd, tsumo, flowers)
+        rep.waits = legal
+        if legal:
+            rep.status = "ready"
+            rep.headline = "Ready (waiting to win)"
+            rep.detail = f"Waiting on {', '.join(legal)}, each worth at least {cn.MIN_FAN} fan."
+        else:
+            rep.status = "not_ready"
+            rep.headline = f"Ready shape, but under {cn.MIN_FAN} fan"
+            rep.detail = f"{', '.join(shape)} would complete the shape but not reach {cn.MIN_FAN} fan."
+        return rep
+    rep.status = "not_ready"
+    if rep.n_tiles == 14 and sh <= 0:
+        rep.headline = "One discard from ready"
+        rep.detail = "Discard the right tile and the hand is waiting to win."
+    else:
+        rep.headline = "Not ready to win"
+        rep.detail = f"Not a winning hand: {sh} more useful tile{'s' if sh != 1 else ''} needed before it can win."
+    return rep
+
+
+def score_tiles(tiles, low_thr=0.6, seat="East", rnd="East", tsumo=True, riichi=False, rules="riichi",
+                flowers=None):
+    """Step 6 (build hand): score the recognised tiles (objects with .code and .prob). Extra tiles in the photo
+    (e.g. flower tiles, which are not among the 34 trained classes) come out low-confidence: if leaving the
+    tiles below `low_thr` out gives a scoreable 13/14-tile hand, score that and report the flagged tiles as set
+    aside, instead of refusing to score. `flowers=None` means "count the set-aside tiles as flowers" (Chinese
+    rules). Returns (report, set-aside tiles)."""
+    kw = dict(seat=seat, rnd=rnd, tsumo=tsumo, riichi=riichi, rules=rules)
+    auto_flowers = flowers is None
+    rep = analyse([t.code for t in tiles], **kw, flowers=0 if auto_flowers else flowers)
+    low = [t for t in tiles if t.prob < low_thr]
+    if rep.status in ("wrong_size", "invalid") and low and len(low) < len(tiles):
+        sure = [t.code for t in tiles if t.prob >= low_thr]
+        alt_rep = analyse(sure, **kw, flowers=len(low) if auto_flowers else flowers)
+        if alt_rep.status in ("win", "ready", "win_no_yaku"):
+            alt_rep.detail += (f" {len(low)} uncertain tile{'s' if len(low) > 1 else ''} set aside"
+                               + (" and counted as flowers" if rules == "chinese" and auto_flowers else "")
+                               + ": check them.")
+            return alt_rep, low
+    return rep, []

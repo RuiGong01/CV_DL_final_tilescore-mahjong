@@ -57,7 +57,8 @@ Full results: [`tilescore/docs/RESULTS.md`](tilescore/docs/RESULTS.md).
 │   ├── finetune_dinov2.py, run_experiments.py, dinov2_classifier.py, ...
 │   └── results/, reports/, figures/
 └── tilescore/                         # integrated system
-    ├── app.py                         # Streamlit demo: photo → tiles → hand → score
+    ├── app.py                         # Streamlit demo: photo → tiles → hand → score (riichi or Chinese Official rules)
+    ├── serve.py                       # FastAPI inference service: POST /read, GET /health
     ├── core/                          # pipeline, hand analysis, shared modules
     ├── scripts/                       # end-to-end and external evaluation, figures, few-shot onboarding
     ├── docs/                          # results, model operations, business case, onboarding
@@ -90,6 +91,7 @@ Then start the app:
 
 ```bash
 uv run streamlit run app.py      # opens http://localhost:8501
+uv run uvicorn serve:app --port 8000   # optional API: POST /read, docs at http://localhost:8000/docs
 ```
 
 The first start needs internet once, to fetch the DINOv2 model code through Torch Hub. Each photo takes about

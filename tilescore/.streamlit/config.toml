@@ -1,0 +1,6 @@
+[client]
+# Hide the "Deploy" button and developer menu (cleaner for demos and presentations).
+toolbarMode = "minimal"
+
+[server]
+headless = true

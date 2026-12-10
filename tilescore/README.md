@@ -8,7 +8,7 @@ maintenance plan that includes adapting the system to a new tile set.
 
 ```
 photo ─► detector (YOLO26n | RF-DETR-S) ─► class-agnostic NMS ─► crop each tile at full resolution
-      ─► classifier (ResNet-50 | DINOv2 ViT-S/14) ─► tiles + confidence ─► hand ─► riichi score
+      ─► classifier (ResNet-50 | DINOv2 ViT-S/14) ─► tiles + confidence ─► hand ─► riichi / Chinese Official score
 ```
 
 **New here? Start with [SETUP.md](SETUP.md)** (about 10 minutes, one command to install, one to run).
@@ -17,8 +17,10 @@ photo ─► detector (YOLO26n | RF-DETR-S) ─► class-agnostic NMS ─► cro
 
 | Path | What |
 |---|---|
-| `app.py` | Streamlit app: score a hand from a sample photo, upload or webcam; compare the six model combinations; results; business case |
+| `app.py` | Streamlit app: score a hand (Japanese riichi or Chinese Official rules) from a sample photo, upload or webcam; visual model comparisons (two detectors, two classifiers, all six pipelines) |
+| `serve.py` | FastAPI inference service: `POST /read` with a photo returns the hand, each tile's box, label and confidence, the score, timings and model versions (`GET /health` too) |
 | `core/pipeline.py` | `Pipeline`: detect → NMS → crop → classify → hand string, plus the drawing helper |
+| `core/chinese_scoring.py` | Chinese Official (Guobiao, 81 fan) scoring via the optional `PyMahjongGB` library |
 | `core/hand_analysis.py` | Tile-count sanity check (max 4 copies per tile), winning or ready status, riichi score (open-source `mahjong` library) |
 | `core/mahjong_common.py` | Team-shared crop, preprocessing and class-order code |
 | `core/dinov2_classifier.py` | DINOv2 classifier definition and loader |
@@ -58,6 +60,7 @@ Details: [docs/RESULTS.md](docs/RESULTS.md).
 
 ```bash
 uv run streamlit run app.py                          # the app → http://localhost:8501
+uv run uvicorn serve:app --port 8000                # the API: POST /read → http://localhost:8000/docs
 uv run python scripts/evaluate_end_to_end.py         # needs data/, see SETUP.md
 uv run python scripts/make_figures.py                # rebuild figures from results/
 ```

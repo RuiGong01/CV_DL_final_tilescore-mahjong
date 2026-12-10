@@ -41,6 +41,18 @@ Ultralytics (YOLO), RF-DETR, Streamlit, and the `mahjong` scoring library.
   runs on the CPU.
 - **macOS**: installs the standard PyPI build (CPU). Expect 1–3 s per photo.
 
+**Chinese Official scoring (optional).** The app scores Japanese riichi out of the box. For Chinese Official
+(Guobiao) rules, also install the `PyMahjongGB` library. It compiles from C++ source, so it needs a C++ compiler
+(already present on most Linux/WSL setups; on Windows install "Desktop development with C++" from Visual Studio
+Build Tools; on macOS run `xcode-select --install`):
+
+```bash
+uv sync --extra chinese
+```
+
+Without it the app still runs; the Chinese rules button is simply hidden. Note that a plain `uv sync` removes
+extras again, so keep using `uv sync --extra chinese` once you have opted in.
+
 Check the GPU (optional):
 
 ```bash
@@ -53,16 +65,23 @@ uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available
 uv run streamlit run app.py
 ```
 
-Open http://localhost:8501. The first run needs **internet once**: the DINOv2 classifier fetches Meta's
+Open http://localhost:8501. The first page load after starting the server loads all four models into the GPU
+(about 10–30 s, roughly 1–2 GB of GPU memory); after that, switching models and comparing them is instant. Before a
+demo, open the page once so this has already happened. The first run needs **internet once**: the DINOv2 classifier fetches Meta's
 model code through Torch Hub (cached in `~/.cache/torch/hub` afterwards). Model loading takes 10–30 s the first
 time. Each photo then takes about 0.1–0.2 s on a GPU or 1–3 s on a CPU.
 
 Things to try:
-1. The default sample, **🏆 Winning hand 014**. It shows 14 regular tiles plus 3 flower tiles the models were never
-   trained on. The flowers get flagged as low confidence and set aside, and the hand scores 24,000 points.
-2. The sidebar **Scoring rules** (seat or round wind, self-draw or discard, riichi) change the score.
-3. **Compare models** runs all six detector × classifier combinations on the same photo.
-4. Use **Upload** or **Camera** with your own photos. The webcam only works on `localhost` or over HTTPS.
+1. **Score a hand** (settings are in the panel on the left of the tab). The default sample is a ready hand from the
+   test set; the score card lists each winning tile and what it would be worth. **🎲 Random sample** jumps to another
+   sample: three more ready hands (training photos) and eight photos of 1 to 54 tiles.
+2. Switch **Scoring rules** between Japanese riichi and Chinese Official, self-draw or discard, and the winds.
+3. **Compare models** (its own control bar): two detectors (Task 1), two classifiers on the same boxes (Task 2), or
+   all six pipelines. **🎲 Random test photo** draws one of the 214 labelled test photos and marks every tile
+   right/wrong against the answer key; **⬆️ Upload** compares the models on your own photo instead (agree/disagree, no answer key).
+4. Detection thresholds (confidence, duplicate merging, the "check by eye" level) are in the sidebar (›) and
+   apply to both tabs.
+5. Use **Upload** or **Camera** with your own photos. The webcam only works on `localhost` or over HTTPS.
 
 Other devices on the same Wi-Fi can open the "Network URL" Streamlit prints. They can upload photos but not use the camera over plain HTTP.
 
